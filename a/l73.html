@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calif 让 AI 找出微信来电漏洞：铃响时账号就被接管，再用这个号打给下一部手机</title>
+<meta name="description" content="安全公司 Calif 让 AI 在聊天软件里找漏洞，找到微信语音通话的一处，人和 AI 一起写成能一部传一部的攻击程序，在三部测试手机上演示。它说腾讯已在服务器上拦住；报道说，还没有真实攻击的报告。">
+<style>/* 全站的底：字、栏宽、目录。版心 1286 = 目录 190 + 56 + 正文 720 + 44 + 旁注 276；图宽 1040，从正文左边画到旁注右边。 */
+:root{--ink:#161c23;--mute:#5f6a75;--line:#d9dfe5;--blue:#0b57c4;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+b,h1,h2,h3,dt,strong{font-weight:600}
+p,dl,dd,h1,h2,h3,figure,ol{margin:0;padding:0}
+p,dd,td,figcaption,h2,h3{text-wrap:pretty}
+.top,.page{width:min(1286px,100% - 80px);margin:0 auto}
+.top{padding:20px 0;font-size:14px;line-height:1.5}.top a{color:var(--ink);font-weight:600}
+.page{display:grid;grid-template-columns:190px 1040px;column-gap:56px;align-items:start;padding:28px 0 96px}
+.page>*{grid-column:2;min-width:0}
+.side{grid-column:1;grid-row:1/12;position:sticky;top:36px;font-size:14px;line-height:1.5}
+.side a{display:flex;gap:10px;padding:5px 0;color:var(--mute)}.side a:hover{color:var(--ink);text-decoration:none}
+.side a[aria-current]{color:var(--ink);font-weight:600}
+.side i{font-style:normal;width:10px;flex:none}.side em{font-style:normal;margin-left:auto;font-weight:400}
+h1{font-size:35px;line-height:1.36;max-width:720px;text-wrap:balance}
+h2{font-size:24px;line-height:1.45;margin-bottom:18px}h3{font-size:18.5px;line-height:1.5;margin:44px 0 12px;scroll-margin-top:24px}
+h2 i,h3 i{font-style:normal;font-weight:400;color:var(--mute);margin-right:14px}
+section{padding-top:72px;scroll-margin-top:-36px;clear:both}
+section>p,.head>p{max-width:720px}section>p+p{margin-top:16px}
+figure{clear:both;padding-top:30px}
+.draw{overflow-x:auto;overflow-y:hidden;margin:-2px;padding:2px}.draw svg{display:block;width:100%;height:auto;overflow:visible}
+figcaption{margin-top:18px;font-size:15px;line-height:1.7;color:var(--mute)}figcaption b{color:var(--ink);margin-right:4px}
+@media(max-width:700px){.draw svg{width:920px}}
+[hidden]{display:none!important}
+.nb{white-space:nowrap}.ph{display:inline-block}
+/* 单篇页 */
+.meta{display:flex;flex-wrap:wrap;gap:0 18px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.intro{font-size:19px;line-height:1.75;margin-top:14px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:30px;padding:22px 0 20px;border:solid var(--line);border-width:1px 0}
+.keys dt{font-size:15.5px;line-height:1.5}.keys dt span{display:block;font-size:30px;line-height:1.3;margin-bottom:2px}
+.keys dd{margin-top:4px;font-size:14px;line-height:1.65;color:var(--mute)}
+.t{border-bottom:1px dotted var(--mute)}
+.note{float:right;clear:right;width:276px;margin:6px -320px 16px 0;font-size:13.5px;font-weight:400;line-height:1.65;white-space:normal;color:var(--mute)}
+.head .note{margin-right:0;margin-bottom:24px}
+.up{float:right;clear:right;width:276px;margin-top:-53px}.up .note{display:block;float:none;margin-right:0}
+.note b,.below b{margin-right:8px;color:var(--ink)}.below{display:none}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:20px;font-size:14.5px;line-height:1.75}
+.rules b{margin-right:10px}.rules span,.rules ul{color:var(--mute)}.rules ul{margin:2px 0 0;padding-left:18px}
+.more{clear:both;margin-top:28px;border:solid var(--line);border-width:1px 0;font-size:15px;line-height:1.7}
+.more summary{cursor:pointer;list-style:none;padding:11px 0;display:flex;gap:14px;color:var(--mute)}
+.more summary::-webkit-details-marker{display:none}
+.more summary b{flex:none;color:var(--blue)}.more summary b::before{content:"";display:inline-block;margin-right:9px;border:4.5px solid transparent;border-left:7px solid var(--blue);border-right:0;transform-origin:3px 50%}
+.more[open] summary b::before{transform:rotate(90deg)}
+.more summary span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.more[open] summary span{visibility:hidden}
+.more dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;padding:6px 0 22px}.more dd{color:var(--mute)}
+table{clear:both;width:100%;border-collapse:collapse;border:solid var(--ink);border-width:1.5px 0;margin-top:24px;font-size:16px;line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:11px 0;border-top:1px solid var(--line)}
+tr:first-child>*{border-top:0}thead th{font-size:14px;font-weight:400;color:var(--mute);padding:8px 0}
+thead+tbody tr:first-child>*{border-top:1px solid var(--ink)}td:not(:last-child),thead th:not(:last-child){padding-right:28px}tbody th{width:246px;padding-right:24px;font-weight:600}
+.even{table-layout:fixed}.even tr:first-child>:first-child,.even tbody th{width:var(--a)}
+@media(max-width:1365px){
+.top,.page{width:min(1040px,100% - 64px)}.page{grid-template-columns:minmax(0,1fr)}.page>*{grid-column:1}
+.side{position:static;grid-row:auto;display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:40px}.side a{padding:0;gap:6px}.side i{width:auto}}
+@media(max-width:1103px){.top,.page{width:calc(100% - 40px)}
+.note,.up{display:none}.below{display:block;margin-top:10px;padding-left:14px;border-left:2px solid var(--line);font-size:14px;line-height:1.7;color:var(--mute)}}
+@media(max-width:700px){.page{padding-top:8px}h1{font-size:27px}.intro{font-size:17px}h2{font-size:21px}section{padding-top:56px}
+.keys,.rules,.more dl{grid-template-columns:minmax(0,1fr)}.keys{gap:20px}.more summary span{display:none}tbody th{width:104px;padding-right:16px}.even tr:first-child>:first-child,.even tbody th{width:44%}table{font-size:15px}}
+@media(max-width:700px){.wide,.wide tbody,.wide tr,.wide tbody th{display:block;width:auto}.wide thead{display:none}.wide tbody tr{padding:10px 0 12px;border-top:1px solid var(--line)}.wide tbody tr:first-child{border-top:0}.wide th,.wide td{border-top:0!important;padding:2px 0!important}.wide td{display:grid;grid-template-columns:88px minmax(0,1fr)}.wide td::before{content:attr(data-h);font-size:14px;line-height:1.82;color:var(--mute)}}
+@media print{.side,.top{display:none}.page{display:block;width:auto}figure,table{break-inside:avoid}}
+pre{clear:both;max-width:1040px;margin:26px 0 0;padding:15px 20px;overflow-x:auto;background:#f5f7f9;border-radius:8px;font:14px/1.8 ui-monospace,"SF Mono",Menlo,"PingFang SC",monospace}
+pre b{margin:0 -3px;padding:2px 3px;border-radius:3px;background:#dfe9fb;color:var(--blue)}.cap{clear:both;margin-top:10px;font-size:15px;line-height:1.7;color:var(--mute)}
+code{font:max(.9em,12.5px)/1 ui-monospace,"SF Mono",Menlo,"PingFang SC",monospace}
+:is(section,.lead)>:is(figure,table,pre,.cap)+p{margin-top:28px}:is(section,.lead)>:is(ul,ol)+p{margin-top:16px}
+section>ul,section>ol,.lead>ul,.lead>ol{max-width:720px;margin-top:14px;padding-left:24px}:is(section,.lead)>:is(ul,ol)>li{margin-top:6px}:is(section,.lead)>:is(ul,ol)>li::marker{color:var(--mute)}
+.lead{padding-top:34px}.lead>p{max-width:720px}.lead>p+p{margin-top:16px}
+.end{margin-top:80px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;line-height:1.7;display:grid;grid-template-columns:76px 1fr;gap:12px 0}
+.end dt,.end dd{margin:0}.end a{display:table}
+@media(max-width:700px){.end{grid-template-columns:minmax(0,1fr);gap:2px 0}.end dd+dt{margin-top:14px}pre{padding:12px 14px;font-size:13px}}
+</style></head>
+<body>
+<header class="top"><a href="../index.html">反智能体知识库</a></header>
+<main class="page"><div class="head"><p class="meta"><a href="../t/capability.html">能力实测</a><span>速读</span><span>受控实验</span><span>安全公司 Calif、The Hacker News 报道</span><span>2026 年 9 月 8 日</span><a href="https://thehackernews.com/2026/09/wechat-zero-click-worm-took-over.html">原文</a></p><span class="note"><b>漏洞</b>程序里能被人利<span class="nb">用的错误。</span></span><h1><span class="ph">Calif 让 AI 找出微信来电漏洞：</span><span class="ph">铃响时账号就被接管，</span><span class="ph">再用这个号打给下一部手机</span></h1><p class="intro">安全公司 Calif 让 AI 在聊天软件里找漏洞，找到微信语音通话的一处，人和 AI 一起写成能一部传一部的攻击程序，在三部测试手机上演示。它说腾讯已在服务器上拦住；报道说，还没有真实攻<span class="nb">击的报告。</span></p><p class="below"><b>漏洞</b>程序里能被人利<span class="nb">用的错误。</span></p><dl class="keys"><div><dt><span>约 2 天</span>找到漏洞、写出首段攻击代码</dt><dd>Calif 说是和 AI 一起做的。照它的时间线，团队 <span class="nb">7 月</span> <span class="nb">23 日</span>知道漏洞，<span class="nb">30 日</span>才写完，隔了 <span class="nb">7 天</span>。</dd></div><div><dt><span>2 部</span>演示里被接管的手机</dt><dd>一部 iPhone、一部安卓，加上攻击者自己那部，一共三部，都<span class="nb">是测试机。</span></dd></div><div><dt><span>35 天</span>从报给腾讯到确认拦住</dt><dd><span class="nb">7 月</span> <span class="nb">24 日</span>上报，<span class="nb">8 月</span> <span class="nb">21 日</span>的新版先挡住，<span class="nb">28 日</span> Calif 确认服务器上也拦了，不升<span class="nb">级也有效。</span></dd></div></dl></div>
+<div class="lead"><p>不接也中招，毛病出在微信处理语音通话的代码里。我们猜，铃响时这段代码已经在处理对方发来的数据；细节 Calif 没公开。接起来照样中招，只是听不到声音；拒接只能躲<span class="nb">过这一次。</span></p><p><span class="note"><b>蠕虫</b>会自己从一台设备传到下一台的攻击程序，好比一个 Agent 中招后，又把藏着指令的消息发给它能联系的每个 Agent。</span>对方得是微信好友，但这一关拦不住多少：<b>拿下一个人，就能用他的号去打他的好友</b>。这样一台传一台的程序，叫<span class="t">蠕虫</span>。Calif 说它拿下账号就能接着打给好友；演示里那一通是不是程序自己拨的，没讲清。</p><p class="below"><b>蠕虫</b>会自己从一台设备传到下一台的攻击程序，好比一个 Agent 中招后，又把藏着指令的消息发给它能联系的每个 Agent。</p><figure id="f1"><div class="draw"><svg viewBox="0 0 1040 246" role="img" aria-label="攻击者的安卓手机给微信好友打电话，铃还在响，对方 iPhone 上的微信账号就被接管；再用这个账号打给下一部安卓手机，同样得手。手机里别的应用没有被接管" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"><defs><linearGradient id="f1-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F78E4"/><stop offset="1" stop-color="#0B57C4"/></linearGradient><linearGradient id="f1-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DB5348"/><stop offset="1" stop-color="#C8372D"/></linearGradient><filter id="f1-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#0F1B2D" flood-opacity=".09"/></filter></defs>
+<path d="M122 98 L365 98" fill="none" stroke="#C8372D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M374 98 L364 103 L364 93 Z" fill="#C8372D"/><path d="M506 98 L749 98" fill="none" stroke="#C8372D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M758 98 L748 103 L748 93 Z" fill="#C8372D"/><path d="M842 120 L904 120" fill="none" stroke="#C8372D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="0" width="112" height="196" rx="16" fill="#FFFFFF" stroke="#64737E" stroke-width="2"/><rect x="40" y="8" width="32" height="5" rx="2.5" fill="#C9D3DB"/><rect x="10" y="24" width="92" height="34" rx="8" fill="#FFFFFF" stroke="#C8372D" stroke-width="1"/><rect x="14" y="74" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="44" y="74" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="74" y="74" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="14" y="108" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="44" y="108" width="24" height="24" rx="6" fill="#C8372D"/><path d="M50 114 h12 a2 2 0 0 1 2 2 v5 a2 2 0 0 1 -2 2 h-7 l-4 3 v-3 a2 2 0 0 1 -2 -2 v-5 a2 2 0 0 1 1 -2 Z" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="74" y="108" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="14" y="142" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="44" y="142" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="74" y="142" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="384" y="0" width="112" height="196" rx="16" fill="#FFFFFF" stroke="#64737E" stroke-width="2"/><rect x="424" y="8" width="32" height="5" rx="2.5" fill="#C9D3DB"/><rect x="394" y="24" width="92" height="34" rx="8" fill="#E8F0FC" stroke="#8DB4F2" stroke-width="1"/><rect x="398" y="74" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="428" y="74" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="458" y="74" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="398" y="108" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="428" y="108" width="24" height="24" rx="6" fill="#C8372D"/><path d="M434 114 h12 a2 2 0 0 1 2 2 v5 a2 2 0 0 1 -2 2 h-7 l-4 3 v-3 a2 2 0 0 1 -2 -2 v-5 a2 2 0 0 1 1 -2 Z" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="458" y="108" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="398" y="142" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="428" y="142" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="458" y="142" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="768" y="0" width="112" height="196" rx="16" fill="#FFFFFF" stroke="#64737E" stroke-width="2"/><rect x="808" y="8" width="32" height="5" rx="2.5" fill="#C9D3DB"/><rect x="778" y="24" width="92" height="34" rx="8" fill="#E8F0FC" stroke="#8DB4F2" stroke-width="1"/><rect x="782" y="74" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="812" y="74" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="842" y="74" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="782" y="108" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="812" y="108" width="24" height="24" rx="6" fill="#C8372D"/><path d="M818 114 h12 a2 2 0 0 1 2 2 v5 a2 2 0 0 1 -2 2 h-7 l-4 3 v-3 a2 2 0 0 1 -2 -2 v-5 a2 2 0 0 1 1 -2 Z" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="842" y="108" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="782" y="142" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="812" y="142" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="842" y="142" width="24" height="24" rx="6" fill="#E6ECF1"/><rect x="210" y="85" width="76" height="26" rx="13" fill="#FFFFFF" stroke="#C8372D" stroke-width="1.2"/><rect x="574.5" y="85" width="115" height="26" rx="13" fill="#FFFFFF" stroke="#C8372D" stroke-width="1.2"/>
+<text x="56" y="45.68" text-anchor="middle" font-size="13" font-weight="600" fill="#C8372D">正在呼叫</text><text x="440" y="45.68" text-anchor="middle" font-size="13" font-weight="600" fill="#0B57C4">来电响铃中</text><text x="824" y="45.68" text-anchor="middle" font-size="13" font-weight="600" fill="#0B57C4">来电响铃中</text><text x="222" y="102.68" font-size="13" font-weight="600" fill="#C8372D">微信来电</text><text x="248" y="132.68" text-anchor="middle" font-size="13" fill="#586873">对方得是微信好友</text><text x="586.5" y="102.68" font-size="13" font-weight="600" fill="#C8372D">用它的微信再打</text><text x="632" y="132.68" text-anchor="middle" font-size="13" fill="#586873">挑的也是它的好友</text><text x="910" y="125.4" font-size="15" font-weight="600" fill="#C8372D">丢的是微信账号</text><text x="910" y="146.68" font-size="13" fill="#586873">不是整部手机</text><text x="56" y="219.4" text-anchor="middle" font-size="15" font-weight="600" fill="#111A21">攻击者</text><text x="56" y="238.68" text-anchor="middle" font-size="13" fill="#586873">安卓</text><text x="440" y="219.4" text-anchor="middle" font-size="15" font-weight="600" fill="#111A21">第一个受害者</text><text x="440" y="238.68" text-anchor="middle" font-size="13" fill="#586873">iPhone，没接就中招</text><text x="824" y="219.4" text-anchor="middle" font-size="15" font-weight="600" fill="#111A21">第二个受害者</text><text x="824" y="238.68" text-anchor="middle" font-size="13" fill="#586873">安卓，一样中招</text>
+</svg></div><figcaption><b>图 1　一部打一部，铃还在<span class="nb">响就得手</span>。</b>演示用的三部手机。拿到账号以后能收发消息、打电话。Calif 说，再配上别的漏洞才可能控制<span class="nb">整部手机。</span></figcaption></figure><p>Calif 说漏洞是 AI 找到的，靠一套教它在聊天软件里找突破口的 skill，大部分活 AI 已经能做；人负责定目标，把关怎么试才安全。用的是哪个模型、代码里人写了多少，都没写。</p><p><b>「约两天」先别当成 AI 的速度来引</b>，Calif 没说是不是只算干活的时间。做成蠕虫也一样：说是又花一周，时间线上隔了 <span class="nb">12 天</span>。</p><p>腾讯拦住的是这一种打法。漏洞本身修没修，Calif 说不便评论；到报道那天，腾讯也没发<span class="nb">安全公告。</span></p></div>
+<dl class="end" id="src"><dt>出处</dt><dd><a href="https://thehackernews.com/2026/09/wechat-zero-click-worm-took-over.html">The Hacker News：WeChat Zero-Click Worm Took Over Accounts on iPhone and Android via Incoming Calls</a><a href="https://calif.io/research/weworm">Calif 自己的说明（9 月 8 日）</a></dd><dt>接着看</dt><dd><a href="../a/d504.html">NebuSec 用大模型找漏洞：自称 1,178 个，经得起查的大漏洞十几个</a><a href="../a/r1216-13.html">大模型判断、程序动手的漏洞自查：45 个服务打中 15 个，人改程序后 36 个</a><a href="../a/l12.html">ARTEX 打只告警不拦的假公司，30 秒偷走客户库，4 小时拿下云上最高权限</a></dd></dl></main>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));</script>
+</body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5,500 多份疑似 AI 写的恶意脚本，数量大增，招数多是老一套</title>
+<meta name="description" content="安全公司 Forescout 把 AI 写代码的习惯写成一组搜索规则，搜两个公开的恶意文件库，再人工抽查。它想知道：黑客用上 AI 以后，恶意程序变强了，还是只变多了。">
+<style>/* 全站的底：字、栏宽、目录。版心 1286 = 目录 190 + 56 + 正文 720 + 44 + 旁注 276；图宽 1040，从正文左边画到旁注右边。 */
+:root{--ink:#161c23;--mute:#5f6a75;--line:#d9dfe5;--blue:#0b57c4;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+b,h1,h2,h3,dt,strong{font-weight:600}
+p,dl,dd,h1,h2,h3,figure,ol{margin:0;padding:0}
+p,dd,td,figcaption,h2,h3{text-wrap:pretty}
+.top,.page{width:min(1286px,100% - 80px);margin:0 auto}
+.top{padding:20px 0;font-size:14px;line-height:1.5}.top a{color:var(--ink);font-weight:600}
+.page{display:grid;grid-template-columns:190px 1040px;column-gap:56px;align-items:start;padding:28px 0 96px}
+.page>*{grid-column:2;min-width:0}
+.side{grid-column:1;grid-row:1/12;position:sticky;top:36px;font-size:14px;line-height:1.5}
+.side a{display:flex;gap:10px;padding:5px 0;color:var(--mute)}.side a:hover{color:var(--ink);text-decoration:none}
+.side a[aria-current]{color:var(--ink);font-weight:600}
+.side i{font-style:normal;width:10px;flex:none}.side em{font-style:normal;margin-left:auto;font-weight:400}
+h1{font-size:35px;line-height:1.36;max-width:720px;text-wrap:balance}
+h2{font-size:24px;line-height:1.45;margin-bottom:18px}h3{font-size:18.5px;line-height:1.5;margin:44px 0 12px;scroll-margin-top:24px}
+h2 i,h3 i{font-style:normal;font-weight:400;color:var(--mute);margin-right:14px}
+section{padding-top:72px;scroll-margin-top:-36px;clear:both}
+section>p,.head>p{max-width:720px}section>p+p{margin-top:16px}
+figure{clear:both;padding-top:30px}
+.draw{overflow-x:auto;overflow-y:hidden;margin:-2px;padding:2px}.draw svg{display:block;width:100%;height:auto;overflow:visible}
+figcaption{margin-top:18px;font-size:15px;line-height:1.7;color:var(--mute)}figcaption b{color:var(--ink);margin-right:4px}
+@media(max-width:700px){.draw svg{width:920px}}
+[hidden]{display:none!important}
+.nb{white-space:nowrap}.ph{display:inline-block}
+/* 单篇页 */
+.meta{display:flex;flex-wrap:wrap;gap:0 18px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.intro{font-size:19px;line-height:1.75;margin-top:14px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:30px;padding:22px 0 20px;border:solid var(--line);border-width:1px 0}
+.keys dt{font-size:15.5px;line-height:1.5}.keys dt span{display:block;font-size:30px;line-height:1.3;margin-bottom:2px}
+.keys dd{margin-top:4px;font-size:14px;line-height:1.65;color:var(--mute)}
+.t{border-bottom:1px dotted var(--mute)}
+.note{float:right;clear:right;width:276px;margin:6px -320px 16px 0;font-size:13.5px;font-weight:400;line-height:1.65;white-space:normal;color:var(--mute)}
+.head .note{margin-right:0;margin-bottom:24px}
+.up{float:right;clear:right;width:276px;margin-top:-53px}.up .note{display:block;float:none;margin-right:0}
+.note b,.below b{margin-right:8px;color:var(--ink)}.below{display:none}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:20px;font-size:14.5px;line-height:1.75}
+.rules b{margin-right:10px}.rules span,.rules ul{color:var(--mute)}.rules ul{margin:2px 0 0;padding-left:18px}
+.more{clear:both;margin-top:28px;border:solid var(--line);border-width:1px 0;font-size:15px;line-height:1.7}
+.more summary{cursor:pointer;list-style:none;padding:11px 0;display:flex;gap:14px;color:var(--mute)}
+.more summary::-webkit-details-marker{display:none}
+.more summary b{flex:none;color:var(--blue)}.more summary b::before{content:"";display:inline-block;margin-right:9px;border:4.5px solid transparent;border-left:7px solid var(--blue);border-right:0;transform-origin:3px 50%}
+.more[open] summary b::before{transform:rotate(90deg)}
+.more summary span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.more[open] summary span{visibility:hidden}
+.more dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;padding:6px 0 22px}.more dd{color:var(--mute)}
+table{clear:both;width:100%;border-collapse:collapse;border:solid var(--ink);border-width:1.5px 0;margin-top:24px;font-size:16px;line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:11px 0;border-top:1px solid var(--line)}
+tr:first-child>*{border-top:0}thead th{font-size:14px;font-weight:400;color:var(--mute);padding:8px 0}
+thead+tbody tr:first-child>*{border-top:1px solid var(--ink)}td:not(:last-child),thead th:not(:last-child){padding-right:28px}tbody th{width:246px;padding-right:24px;font-weight:600}
+.even{table-layout:fixed}.even tr:first-child>:first-child,.even tbody th{width:var(--a)}
+@media(max-width:1365px){
+.top,.page{width:min(1040px,100% - 64px)}.page{grid-template-columns:minmax(0,1fr)}.page>*{grid-column:1}
+.side{position:static;grid-row:auto;display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:40px}.side a{padding:0;gap:6px}.side i{width:auto}}
+@media(max-width:1103px){.top,.page{width:calc(100% - 40px)}
+.note,.up{display:none}.below{display:block;margin-top:10px;padding-left:14px;border-left:2px solid var(--line);font-size:14px;line-height:1.7;color:var(--mute)}}
+@media(max-width:700px){.page{padding-top:8px}h1{font-size:27px}.intro{font-size:17px}h2{font-size:21px}section{padding-top:56px}
+.keys,.rules,.more dl{grid-template-columns:minmax(0,1fr)}.keys{gap:20px}.more summary span{display:none}tbody th{width:104px;padding-right:16px}.even tr:first-child>:first-child,.even tbody th{width:44%}table{font-size:15px}}
+@media(max-width:700px){.wide,.wide tbody,.wide tr,.wide tbody th{display:block;width:auto}.wide thead{display:none}.wide tbody tr{padding:10px 0 12px;border-top:1px solid var(--line)}.wide tbody tr:first-child{border-top:0}.wide th,.wide td{border-top:0!important;padding:2px 0!important}.wide td{display:grid;grid-template-columns:88px minmax(0,1fr)}.wide td::before{content:attr(data-h);font-size:14px;line-height:1.82;color:var(--mute)}}
+@media print{.side,.top{display:none}.page{display:block;width:auto}figure,table{break-inside:avoid}}
+pre{clear:both;max-width:1040px;margin:26px 0 0;padding:15px 20px;overflow-x:auto;background:#f5f7f9;border-radius:8px;font:14px/1.8 ui-monospace,"SF Mono",Menlo,"PingFang SC",monospace}
+pre b{margin:0 -3px;padding:2px 3px;border-radius:3px;background:#dfe9fb;color:var(--blue)}.cap{clear:both;margin-top:10px;font-size:15px;line-height:1.7;color:var(--mute)}
+code{font:max(.9em,12.5px)/1 ui-monospace,"SF Mono",Menlo,"PingFang SC",monospace}
+:is(section,.lead)>:is(figure,table,pre,.cap)+p{margin-top:28px}:is(section,.lead)>:is(ul,ol)+p{margin-top:16px}
+section>ul,section>ol,.lead>ul,.lead>ol{max-width:720px;margin-top:14px;padding-left:24px}:is(section,.lead)>:is(ul,ol)>li{margin-top:6px}:is(section,.lead)>:is(ul,ol)>li::marker{color:var(--mute)}
+.lead{padding-top:34px}.lead>p{max-width:720px}.lead>p+p{margin-top:16px}
+.end{margin-top:80px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;line-height:1.7;display:grid;grid-template-columns:76px 1fr;gap:12px 0}
+.end dt,.end dd{margin:0}.end a{display:table}
+@media(max-width:700px){.end{grid-template-columns:minmax(0,1fr);gap:2px 0}.end dd+dt{margin-top:14px}pre{padding:12px 14px;font-size:13px}}
+</style></head>
+<body>
+<header class="top"><a href="../index.html">反智能体知识库</a></header>
+<main class="page"><div class="head"><p class="meta"><a href="../t/in-the-wild.html">在野攻击</a><span>速读</span><span>观测统计</span><span>Forescout</span><span>2026 年 12 月 8 日</span><a href="https://www.forescout.com/research-labs/research-what-5500-ai-generated-malware-reveal-about-future-malicious-code/">原文</a></p><h1><span class="ph">5,500 多份疑似 AI 写的恶意脚本，</span><span class="ph">数量大增，</span><span class="ph">招数多是老一套</span></h1><p class="intro">安全公司 Forescout 把 AI 写代码的习惯写成一组搜索规则，搜两个公开的恶意文件库，再人工抽查。它想知道：黑客用上 AI 以后，恶意程序变强了，还是<span class="nb">只变多了。</span></p><dl class="keys"><div><dt><span>5,500 多份</span>疑似 AI 写的恶意脚本</dt><dd>大库 VirusTotal 搜到 <span class="nb">5,338 份</span>，小库 MalwareBazaar 搜到 <span class="nb">201 份</span>。只收脚本，JavaScript 和编译好的<span class="nb">程序没收。</span></dd></div><div><dt><span>20 份</span>运行时要用 AI 服务的</dt><dd><span class="nb">17 份</span>明确是恶意的，<span class="nb">2 份</span>好坏两用，<span class="nb">1 份</span>是攻击 Agent 的提示词。<span class="nb">17 份</span>里有 <span class="nb">2 份</span>只是去模型网站下载<span class="nb">挖矿程序。</span></dd></div><div><dt><span>约 10%</span>作者估计可能收错的</dt><dd>指不是 AI 写的，或者不算恶意。人工抽查到错的只剩一成左右，就停了。</dd></div></dl></div>
+<div class="lead"><p>怎么认出是 AI 写的？主要找图里这类写作痕迹。要同时中好几条规则，还要至少三款<span class="t">杀毒软件</span><span class="note"><b>杀毒软件</b>装在电脑上，查文件是不是<span class="nb">恶意程序。</span></span><span class="nb">判它恶意。</span></p><p class="below"><b>杀毒软件</b>装在电脑上，查文件是不是<span class="nb">恶意程序。</span></p><figure id="f1"><div class="draw"><svg viewBox="0 0 1040 380" role="img" aria-label="一份恶意脚本里的四种 AI 写作痕迹：编号的大标题、注释里的表情符号、没填完的空位、提醒你加密了就解不开的警告" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"><defs><linearGradient id="f1-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F78E4"/><stop offset="1" stop-color="#0B57C4"/></linearGradient><linearGradient id="f1-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DB5348"/><stop offset="1" stop-color="#C8372D"/></linearGradient><filter id="f1-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#0F1B2D" flood-opacity=".09"/></filter></defs>
+<path d="M696 72 L767 72" fill="none" stroke="#0B57C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M776 72 L766 77 L766 67 Z" fill="#0B57C4"/><path d="M696 152 L767 152" fill="none" stroke="#0B57C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M776 152 L766 157 L766 147 Z" fill="#0B57C4"/><path d="M696 232 L767 232" fill="none" stroke="#0B57C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M776 232 L766 237 L766 227 Z" fill="#0B57C4"/><path d="M696 312 L767 312" fill="none" stroke="#0B57C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M776 312 L766 317 L766 307 Z" fill="#0B57C4"/>
+<rect x="0" y="0" width="696" height="380" rx="9" fill="#FFFFFF"/><path d="M0 32 V9 a9 9 0 0 1 9 -9 H687 a9 9 0 0 1 9 9 V32 Z" fill="#E6ECF1"/><rect x="0" y="0" width="696" height="380" rx="9" fill="none" stroke="#64737E" stroke-width="1.5"/><path d="M0 32 H696" fill="none" stroke="#64737E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="16" r="2.2" fill="#64737E"/><circle cx="21" cy="16" r="2.2" fill="#64737E"/><circle cx="29" cy="16" r="2.2" fill="#64737E"/><rect x="32" y="55" width="403.26" height="34" rx="8" fill="#E8F0FE"/><path d="M443.26 72 H696" fill="none" stroke="#0B57C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="135" width="360.96" height="34" rx="8" fill="#E8F0FE"/><path d="M400.96 152 H696" fill="none" stroke="#0B57C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="215" width="240.72" height="34" rx="8" fill="#E8F0FE"/><path d="M280.72 232 H696" fill="none" stroke="#0B57C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="295" width="376.17" height="34" rx="8" fill="#E8F0FE"/><path d="M416.17 312 H696" fill="none" stroke="#0B57C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="140" width="24" height="24" rx="7" fill="#E8F0FC" stroke="#8DB4F2" stroke-width="1"/><g transform="translate(72 152) scale(0.73)"><path d="M0 -9.4 V9.4 C4.4 7.6 7.8 4.2 7.8 -0.8 V-6.6 Z" fill="#0B57C4" stroke="#0B57C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9.4 L-7.8 -6.6 V-0.8 C-7.8 4.2 -4.4 7.6 0 9.4" fill="none" stroke="#0B57C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="32" y="100" width="120" height="8" rx="4" fill="#C9D3DB"/><rect x="162" y="100" width="210" height="8" rx="4" fill="#C9D3DB"/><rect x="382" y="100" width="60" height="8" rx="4" fill="#C9D3DB"/><rect x="452" y="100" width="170" height="8" rx="4" fill="#C9D3DB"/><rect x="32" y="118" width="60" height="8" rx="4" fill="#C9D3DB"/><rect x="102" y="118" width="150" height="8" rx="4" fill="#C9D3DB"/><rect x="262" y="118" width="260" height="8" rx="4" fill="#C9D3DB"/><rect x="32" y="180" width="180" height="8" rx="4" fill="#C9D3DB"/><rect x="222" y="180" width="90" height="8" rx="4" fill="#C9D3DB"/><rect x="322" y="180" width="130" height="8" rx="4" fill="#C9D3DB"/><rect x="462" y="180" width="110" height="8" rx="4" fill="#C9D3DB"/><rect x="32" y="198" width="90" height="8" rx="4" fill="#C9D3DB"/><rect x="132" y="198" width="240" height="8" rx="4" fill="#C9D3DB"/><rect x="32" y="260" width="70" height="8" rx="4" fill="#C9D3DB"/><rect x="112" y="260" width="190" height="8" rx="4" fill="#C9D3DB"/><rect x="312" y="260" width="110" height="8" rx="4" fill="#C9D3DB"/><rect x="432" y="260" width="200" height="8" rx="4" fill="#C9D3DB"/><rect x="32" y="278" width="150" height="8" rx="4" fill="#C9D3DB"/><rect x="192" y="278" width="80" height="8" rx="4" fill="#C9D3DB"/><rect x="282" y="278" width="170" height="8" rx="4" fill="#C9D3DB"/><rect x="32" y="342" width="110" height="8" rx="4" fill="#C9D3DB"/><rect x="152" y="342" width="160" height="8" rx="4" fill="#C9D3DB"/><rect x="322" y="342" width="90" height="8" rx="4" fill="#C9D3DB"/><rect x="422" y="342" width="140" height="8" rx="4" fill="#C9D3DB"/>
+<text x="42" y="21.4" font-size="15" font-weight="700" fill="#111A21">一份恶意脚本</text><text x="44" y="78.4" font-size="15" font-weight="600" fill="#0B57C4" font-family="ui-monospace,'SF Mono',Menlo,'PingFang SC',monospace"># ====== 1. ENSURE ADMIN PRIVILEGES ======</text><text x="792" y="67.4" font-size="15" font-weight="600" fill="#111A21">编号加分隔线的大标题</text><text x="792" y="86.68" font-size="13" fill="#586873">像在写教程</text><text x="92" y="158.4" font-size="15" font-weight="600" fill="#0B57C4" font-family="ui-monospace,'SF Mono',Menlo,'PingFang SC',monospace">AUTO-ELEVACIÓN SIMPLE Y EFECTIVA</text><text x="792" y="147.4" font-size="15" font-weight="600" fill="#111A21">注释里有表情符号</text><text x="792" y="166.68" font-size="13" fill="#586873">大模型爱这样装饰注释</text><text x="44" y="238.4" font-size="15" font-weight="600" fill="#0B57C4" font-family="ui-monospace,'SF Mono',Menlo,'PingFang SC',monospace">API_KEY = "YOUR_API_KEY"</text><text x="792" y="227.4" font-size="15" font-weight="600" fill="#111A21">没填完的空位</text><text x="792" y="246.68" font-size="13" fill="#586873">照模板生成，忘了改</text><text x="44" y="318.4" font-size="15" font-weight="600" fill="#0B57C4" font-family="ui-monospace,'SF Mono',Menlo,'PingFang SC',monospace"># WARNING: encrypts files irreversibly.</text><text x="792" y="307.4" font-size="15" font-weight="600" fill="#111A21">提醒你加密了就解不开</text><text x="792" y="326.68" font-size="13" fill="#586873">勒索脚本自带免责声明</text><text x="44" y="158.4" font-size="15" font-weight="600" fill="#0B57C4" font-family="ui-monospace,'SF Mono',Menlo,'PingFang SC',monospace">#</text>
+</svg></div><figcaption><b>图 1　凭什么说是 AI 写的：看脚本里的<span class="nb">写作痕迹</span>。</b>把原文截图和规则里的几处痕迹拼成了一份，灰条代表普通代码。第二处原文是<span class="nb">西班牙语。</span></figcaption></figure><p>收进来的脚本，<b>多半是给老招数换个写法</b>。两个库里最多的都是<span class="t">下载器</span><span class="note"><b>下载器</b>本身不干坏事，只负责把别的恶意程序拉下来运行，好比只会调一个下载工具的 Agent。</span>：小库里占 <span class="nb">51%</span>，大库是 <span class="nb">8 月</span>多收了几种脚本以后才排到第一。大库里还有约四分之一是偷账号、监视人的。作者判断，写它们的人多半是广撒网、偷<span class="nb">数据去卖。</span></p><p class="below"><b>下载器</b>本身不干坏事，只负责把别的恶意程序拉下来运行，好比只会调一个下载工具的 Agent。</p><p>变多要看小库，大库只搜了 <span class="nb">2026 年</span> <span class="nb">5 月</span>以后的。小库里，<span class="nb">2023 年</span> <span class="nb">1 月</span>到 <span class="nb">2025 年</span> <span class="nb">5 月</span>一共 <span class="nb">37 份</span>；之后一年半添了 <span class="nb">164 份</span>，正赶上写代码的 Agent 流行开来。不过从原文的图看，<span class="nb">2026 年</span>夏天<span class="nb">慢过一阵。</span></p><p>有新意的，在运行时要用 AI 服务的那 <span class="nb">20 份</span>里。比如<span class="t">勒索程序</span><span class="note"><b>勒索程序</b>把你的文件加密，交了钱<span class="nb">才给解开。</span></span> Neural_override，它让大模型在加密、偷数据、挖矿等动作里挑一个，再直接运行模型写回来的代码。这类程序连的是正规的模型接口，更难和正常<span class="nb">调用分开。</span></p><p class="below"><b>勒索程序</b>把你的文件加密，交了钱<span class="nb">才给解开。</span></p><p>最大的口子是，<b>这个办法只认得出没擦掉痕迹的</b>。我们猜，让模型别写这些注释，多半就搜不到了，所以不能推出「AI 写的都不高明」。原文也说，结论未必适用于全部<span class="nb">恶意软件。</span></p></div>
+<dl class="end" id="src"><dt>出处</dt><dd><a href="https://www.forescout.com/research-labs/research-what-5500-ai-generated-malware-reveal-about-future-malicious-code/">What 5,500+ AI-Generated Malware Reveal About Future Malicious Code</a></dd><dt>接着看</dt><dd><a href="../a/l16.html">AI 攻击报告目录 OpenAttacks：176 条标「AI 动手」，约六成是模型自己打的</a><a href="../a/l45.html">ARTEX 检测规则包：改名测试里，13 条只认名字的全失灵，看行为的只考了 1 条</a><a href="../a/d605.html">德国发动机厂商的软件升级混进窃密脚本，微软判断用了攻击 Agent 框架</a></dd></dl></main>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));</script>
+</body></html>

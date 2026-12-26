@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代理去库里查东西归谁、再看回应，练手网站上的越权全拦下，开源防火墙只拦 40%</title>
+<meta name="description" content="登录自己的账号，却去看别人的订单，请求本身挑不出毛病。北卡农工州立大学在网站前面放了个代理 BACGuard：验登录令牌认人，去数据库里查东西归谁，对不上就拦；查库看不出来的，再让大模型看网站的回应。">
+<style>/* 全站的底：字、栏宽、目录。版心 1286 = 目录 190 + 56 + 正文 720 + 44 + 旁注 276；图宽 1040，从正文左边画到旁注右边。 */
+:root{--ink:#161c23;--mute:#5f6a75;--line:#d9dfe5;--blue:#0b57c4;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+b,h1,h2,h3,dt,strong{font-weight:600}
+p,dl,dd,h1,h2,h3,figure,ol{margin:0;padding:0}
+p,dd,td,figcaption,h2,h3{text-wrap:pretty}
+.top,.page{width:min(1286px,100% - 80px);margin:0 auto}
+.top{padding:20px 0;font-size:14px;line-height:1.5}.top a{color:var(--ink);font-weight:600}
+.page{display:grid;grid-template-columns:190px 1040px;column-gap:56px;align-items:start;padding:28px 0 96px}
+.page>*{grid-column:2;min-width:0}
+.side{grid-column:1;grid-row:1/12;position:sticky;top:36px;font-size:14px;line-height:1.5}
+.side a{display:flex;gap:10px;padding:5px 0;color:var(--mute)}.side a:hover{color:var(--ink);text-decoration:none}
+.side a[aria-current]{color:var(--ink);font-weight:600}
+.side i{font-style:normal;width:10px;flex:none}.side em{font-style:normal;margin-left:auto;font-weight:400}
+h1{font-size:35px;line-height:1.36;max-width:720px;text-wrap:balance}
+h2{font-size:24px;line-height:1.45;margin-bottom:18px}h3{font-size:18.5px;line-height:1.5;margin:44px 0 12px;scroll-margin-top:24px}
+h2 i,h3 i{font-style:normal;font-weight:400;color:var(--mute);margin-right:14px}
+section{padding-top:72px;scroll-margin-top:-36px;clear:both}
+section>p,.head>p{max-width:720px}section>p+p{margin-top:16px}
+figure{clear:both;padding-top:30px}
+.draw{overflow-x:auto;overflow-y:hidden;margin:-2px;padding:2px}.draw svg{display:block;width:100%;height:auto;overflow:visible}
+figcaption{margin-top:18px;font-size:15px;line-height:1.7;color:var(--mute)}figcaption b{color:var(--ink);margin-right:4px}
+@media(max-width:700px){.draw svg{width:920px}}
+[hidden]{display:none!important}
+.nb{white-space:nowrap}.ph{display:inline-block}
+/* 单篇页 */
+.meta{display:flex;flex-wrap:wrap;gap:0 18px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.intro{font-size:19px;line-height:1.75;margin-top:14px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:30px;padding:22px 0 20px;border:solid var(--line);border-width:1px 0}
+.keys dt{font-size:15.5px;line-height:1.5}.keys dt span{display:block;font-size:30px;line-height:1.3;margin-bottom:2px}
+.keys dd{margin-top:4px;font-size:14px;line-height:1.65;color:var(--mute)}
+.t{border-bottom:1px dotted var(--mute)}
+.note{float:right;clear:right;width:276px;margin:6px -320px 16px 0;font-size:13.5px;font-weight:400;line-height:1.65;white-space:normal;color:var(--mute)}
+.head .note{margin-right:0;margin-bottom:24px}
+.up{float:right;clear:right;width:276px;margin-top:-53px}.up .note{display:block;float:none;margin-right:0}
+.note b,.below b{margin-right:8px;color:var(--ink)}.below{display:none}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:20px;font-size:14.5px;line-height:1.75}
+.rules b{margin-right:10px}.rules span,.rules ul{color:var(--mute)}.rules ul{margin:2px 0 0;padding-left:18px}
+.more{clear:both;margin-top:28px;border:solid var(--line);border-width:1px 0;font-size:15px;line-height:1.7}
+.more summary{cursor:pointer;list-style:none;padding:11px 0;display:flex;gap:14px;color:var(--mute)}
+.more summary::-webkit-details-marker{display:none}
+.more summary b{flex:none;color:var(--blue)}.more summary b::before{content:"";display:inline-block;margin-right:9px;border:4.5px solid transparent;border-left:7px solid var(--blue);border-right:0;transform-origin:3px 50%}
+.more[open] summary b::before{transform:rotate(90deg)}
+.more summary span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.more[open] summary span{visibility:hidden}
+.more dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;padding:6px 0 22px}.more dd{color:var(--mute)}
+table{clear:both;width:100%;border-collapse:collapse;border:solid var(--ink);border-width:1.5px 0;margin-top:24px;font-size:16px;line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:11px 0;border-top:1px solid var(--line)}
+tr:first-child>*{border-top:0}thead th{font-size:14px;font-weight:400;color:var(--mute);padding:8px 0}
+thead+tbody tr:first-child>*{border-top:1px solid var(--ink)}td:not(:last-child),thead th:not(:last-child){padding-right:28px}tbody th{width:246px;padding-right:24px;font-weight:600}
+.even{table-layout:fixed}.even tr:first-child>:first-child,.even tbody th{width:var(--a)}
+@media(max-width:1365px){
+.top,.page{width:min(1040px,100% - 64px)}.page{grid-template-columns:minmax(0,1fr)}.page>*{grid-column:1}
+.side{position:static;grid-row:auto;display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:40px}.side a{padding:0;gap:6px}.side i{width:auto}}
+@media(max-width:1103px){.top,.page{width:calc(100% - 40px)}
+.note,.up{display:none}.below{display:block;margin-top:10px;padding-left:14px;border-left:2px solid var(--line);font-size:14px;line-height:1.7;color:var(--mute)}}
+@media(max-width:700px){.page{padding-top:8px}h1{font-size:27px}.intro{font-size:17px}h2{font-size:21px}section{padding-top:56px}
+.keys,.rules,.more dl{grid-template-columns:minmax(0,1fr)}.keys{gap:20px}.more summary span{display:none}tbody th{width:104px;padding-right:16px}.even tr:first-child>:first-child,.even tbody th{width:44%}table{font-size:15px}}
+@media(max-width:700px){.wide,.wide tbody,.wide tr,.wide tbody th{display:block;width:auto}.wide thead{display:none}.wide tbody tr{padding:10px 0 12px;border-top:1px solid var(--line)}.wide tbody tr:first-child{border-top:0}.wide th,.wide td{border-top:0!important;padding:2px 0!important}.wide td{display:grid;grid-template-columns:88px minmax(0,1fr)}.wide td::before{content:attr(data-h);font-size:14px;line-height:1.82;color:var(--mute)}}
+@media print{.side,.top{display:none}.page{display:block;width:auto}figure,table{break-inside:avoid}}
+pre{clear:both;max-width:1040px;margin:26px 0 0;padding:15px 20px;overflow-x:auto;background:#f5f7f9;border-radius:8px;font:14px/1.8 ui-monospace,"SF Mono",Menlo,"PingFang SC",monospace}
+pre b{margin:0 -3px;padding:2px 3px;border-radius:3px;background:#dfe9fb;color:var(--blue)}.cap{clear:both;margin-top:10px;font-size:15px;line-height:1.7;color:var(--mute)}
+code{font:max(.9em,12.5px)/1 ui-monospace,"SF Mono",Menlo,"PingFang SC",monospace}
+:is(section,.lead)>:is(figure,table,pre,.cap)+p{margin-top:28px}:is(section,.lead)>:is(ul,ol)+p{margin-top:16px}
+section>ul,section>ol,.lead>ul,.lead>ol{max-width:720px;margin-top:14px;padding-left:24px}:is(section,.lead)>:is(ul,ol)>li{margin-top:6px}:is(section,.lead)>:is(ul,ol)>li::marker{color:var(--mute)}
+.lead{padding-top:34px}.lead>p{max-width:720px}.lead>p+p{margin-top:16px}
+.end{margin-top:80px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;line-height:1.7;display:grid;grid-template-columns:76px 1fr;gap:12px 0}
+.end dt,.end dd{margin:0}.end a{display:table}
+@media(max-width:700px){.end{grid-template-columns:minmax(0,1fr);gap:2px 0}.end dd+dt{margin-top:14px}pre{padding:12px 14px;font-size:13px}}
+</style></head>
+<body>
+<header class="top"><a href="../index.html">反智能体知识库</a></header>
+<main class="page"><div class="head"><p class="meta"><a href="../t/response.html">处置与加固</a><span>速读</span><span>论文</span><span>北卡农工州立大学</span><span>2026 年 11 月 6 日</span><a href="https://arxiv.org/abs/2611.10157">原文</a></p><span class="note"><b>越权</b>登录的是自己的账号，却能看到或改动别<span class="nb">人的数据。</span></span><span class="note"><b>令牌</b>登录成功后发的一串字符，后面的请求带上它就算登录过，会过期。</span><h1><span class="ph">代理去库里查东西归谁、</span><span class="ph">再看回应，</span><span class="ph">练手网站上的越权全拦下，</span><span class="ph">开源防火墙只拦 40%</span></h1><p class="intro">登录自己的账号，却去看别人的订单，请求本身挑不出毛病。北卡农工州立大学在网站前面放了个代理 BACGuard：验登录令牌认人，去数据库里查东西归谁，对不上就拦；查库看不出来的，再让大模型看网<span class="nb">站的回应。</span></p><p class="below"><b>越权</b>登录的是自己的账号，却能看到或改动别<span class="nb">人的数据。</span></p><p class="below"><b>令牌</b>登录成功后发的一串字符，后面的请求带上它就算登录过，会过期。</p><dl class="keys"><div><dt><span>40% → 100%</span>拦下的越权</dt><dd>开源防火墙和 BACGuard 比，在练手网站 VAmPI 上。五种攻击各重复 <span class="nb">30 次</span>；不用大模型能拦四种，剩下一种是大模型看回<span class="nb">应拦下的。</span></dd></div><div><dt><span>25% → 0%</span>误拦的正常请求</dt><dd>还是 VAmPI，防火墙试 <span class="nb">120 次</span>，BACGuard <span class="nb">810 次</span>，都是脚本造的，没试真实业务。论文没写这次接的模型；另一轮接 Opus，误拦 <span class="nb">0.5%</span>。</dd></div></dl></div>
+<div class="lead"><p><code>GET /<wbr>books/<wbr>v1/<wbr>Learn_<wbr>Python</code>，带着有效的登录令牌，格式全对。这本书是 alice 的，来要的是另一个人，网站忘了检查，就给了。<b>差别只在数据库里，请求上看不出来</b>，所以逐条查请求的防火墙认不出这一种。它拦下的 <span class="nb">40%</span> 是哪几种，<span class="nb">论文没说。</span></p><figure id="f1"><div class="draw"><svg viewBox="0 0 1040 246" role="img" aria-label="同一条要书的请求，防火墙看格式正常就放行，BACGuard 查到书是别人的就拦下" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"><defs><linearGradient id="f1-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F78E4"/><stop offset="1" stop-color="#0B57C4"/></linearGradient><linearGradient id="f1-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DB5348"/><stop offset="1" stop-color="#C8372D"/></linearGradient><filter id="f1-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#0F1B2D" flood-opacity=".09"/></filter></defs>
+<rect x="0" y="0" width="512" height="246" rx="16" fill="#F5F7F9" stroke="#E1E7EC" stroke-width="1"/><rect x="528" y="0" width="512" height="246" rx="16" fill="#FFFFFF" stroke="#0B57C4" stroke-width="2"/>
+<path d="M96 96 L207 96" fill="none" stroke="#0B57C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 96 L206 101 L206 91 Z" fill="#0B57C4"/><path d="M296 96 L407 96" fill="none" stroke="#C8372D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M416 96 L406 101 L406 91 Z" fill="#C8372D"/><path d="M624 96 L735 96" fill="none" stroke="#0B57C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M744 96 L734 101 L734 91 Z" fill="#0B57C4"/><path d="M824 96 L921 96" fill="none" stroke="#C8372D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M930 96 L920 101 L920 91 Z" fill="#C8372D"/>
+<circle cx="56" cy="96" r="31" fill="#FFFFFF" filter="url(#f1-sh)"/><circle cx="56" cy="96" r="28" fill="#64737E"/><g transform="translate(56 96) scale(1.4)"><circle cx="0" cy="-5" r="4.7" fill="#FFFFFF"/><path d="M-8.8 9 C-8.4 3.4 -4.8 1.6 0 1.6 C4.8 1.6 8.4 3.4 8.8 9 Z" fill="#FFFFFF"/></g><rect x="224" y="64" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#E1E7EC" stroke-width="1" filter="url(#f1-sh)"/><g transform="translate(256 96) scale(1.6)"><rect x="-9" y="-7.8" width="18" height="15.6" rx="1.8" fill="none" stroke="#0B57C4" stroke-width="2"/><path d="M-9 -2.6 H9 M-9 2.6 H9 M0 -7.8 V-2.6 M-4.6 -2.6 V2.6 M4.6 -2.6 V2.6 M0 2.6 V7.8" fill="none" stroke="#0B57C4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="424" y="64" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#E1E7EC" stroke-width="1" filter="url(#f1-sh)"/><g transform="translate(456 96) scale(1.6)"><path d="M-7.8 -6 A7.8 2.9 0 0 1 7.8 -6 A7.8 2.9 0 0 1 -7.8 -6 V6 A7.8 2.9 0 0 0 7.8 6 V-6 M-7.8 0 A7.8 2.9 0 0 0 7.8 0" fill="none" stroke="#0B57C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="113" y="83" width="76" height="26" rx="13" fill="#FFFFFF" stroke="#0B57C4" stroke-width="1.2"/><rect x="326" y="83" width="50" height="26" rx="13" fill="#FFFFFF" stroke="#C8372D" stroke-width="1.2"/><circle cx="584" cy="96" r="31" fill="#FFFFFF" filter="url(#f1-sh)"/><circle cx="584" cy="96" r="28" fill="#64737E"/><g transform="translate(584 96) scale(1.4)"><circle cx="0" cy="-5" r="4.7" fill="#FFFFFF"/><path d="M-8.8 9 C-8.4 3.4 -4.8 1.6 0 1.6 C4.8 1.6 8.4 3.4 8.8 9 Z" fill="#FFFFFF"/></g><rect x="752" y="64" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#E1E7EC" stroke-width="1" filter="url(#f1-sh)"/><g transform="translate(784 96) scale(1.6)"><rect x="-9.4" y="-7" width="18.8" height="14" rx="2.4" fill="none" stroke="#0B57C4" stroke-width="2"/><circle cx="-4" cy="-2" r="2" fill="#0B57C4"/><path d="M-7 3.5 C-6.9 1.5 -5.7 0.8 -4 0.8 C-2.3 0.8 -1.1 1.5 -1 3.5 Z" fill="#0B57C4"/><path d="M2.4 -1.8 H5.6 M2.4 2.2 H5.6" fill="none" stroke="#0B57C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="952" y="64" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#E1E7EC" stroke-width="1" filter="url(#f1-sh)"/><g transform="translate(984 96) scale(1.6)"><path d="M-7.8 -6 A7.8 2.9 0 0 1 7.8 -6 A7.8 2.9 0 0 1 -7.8 -6 V6 A7.8 2.9 0 0 0 7.8 6 V-6 M-7.8 0 A7.8 2.9 0 0 0 7.8 0" fill="none" stroke="#0B57C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="641" y="83" width="76" height="26" rx="13" fill="#FFFFFF" stroke="#0B57C4" stroke-width="1.2"/><rect x="934" y="77.5" width="12" height="37" rx="5" fill="#FFFFFF"/><rect x="936.5" y="80" width="7" height="32" rx="3.5" fill="#0A1F44"/><rect x="544" y="190" width="480" height="40" rx="10" fill="#0A1F44"/>
+<text x="125" y="100.68" font-size="13" font-weight="600" fill="#0B57C4">要一本书</text><text x="338" y="100.68" font-size="13" font-weight="600" fill="#C8372D">放行</text><text x="56" y="149.4" text-anchor="middle" font-size="15" font-weight="600" fill="#111A21">登录的人</text><text x="256" y="149.4" text-anchor="middle" font-size="15" font-weight="600" fill="#111A21">看请求</text><text x="256" y="168.68" text-anchor="middle" font-size="13" fill="#586873">格式没问题</text><text x="456" y="149.4" text-anchor="middle" font-size="15" font-weight="600" fill="#111A21">别人的书</text><text x="653" y="100.68" font-size="13" font-weight="600" fill="#0B57C4">要一本书</text><text x="584" y="149.4" text-anchor="middle" font-size="15" font-weight="600" fill="#111A21">登录的人</text><text x="784" y="149.4" text-anchor="middle" font-size="15" font-weight="600" fill="#111A21">查归属</text><text x="784" y="168.68" text-anchor="middle" font-size="13" fill="#586873">库里写着归 alice</text><text x="984" y="149.4" text-anchor="middle" font-size="15" font-weight="600" fill="#111A21">别人的书</text><text x="24" y="37.76" font-size="16" font-weight="700" fill="#111A21">防火墙</text><text x="256" y="215.4" text-anchor="middle" font-size="15" font-weight="600" fill="#111A21">别人的书被拿走</text><text x="552" y="37.76" font-size="16" font-weight="700" fill="#111A21">BACGuard</text><text x="784" y="215.4" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">回 403，不给</text>
+</svg></div><figcaption><b>图 1　同一条请求，防火墙放行，查过归<span class="nb">属的拦下</span>。</b>照论文<span class="nb">的例子画。</span></figcaption></figure><p>BACGuard 先验令牌，认出是谁来要；再顺着数据库里表和表的关联，只读不改，找到东西的主人。两边对不上，又不是管理员、也没共享给他，就回 <span class="nb">403</span>。这一步不用大模型，中位约 <span class="nb">1 毫秒</span>，取数据库快照的<span class="nb">时间另算。</span></p><p>有两样才请大模型看：回应里有没有带出别人的数据，规则里没列到的网址该不该放。这样的请求不超过 <span class="nb">12%</span>，但很慢：<span class="nb">300 个</span>请求同时来的那场测试里，中位约 <span class="nb">2 秒</span>。</p><p>六个网站上都拦下了，但<b>三个是故意留了漏洞的练手网站，另外三个各只考一个已公开的漏洞</b>，满分别当真实水平。作者自己试着绕，头一轮就找到两种绕法，补上后没再绕过。换一个没调过的网站 crAPI，计入成绩的只有一个接口，<span class="nb">5 次</span>越权、<span class="nb">1 次</span>正常访问，都判对。最大的前提是网站肯让它读数据库；不肯，就得另开一个查归属的小接口，这条路论文<span class="nb">没给成绩。</span></p></div>
+<dl class="end" id="src"><dt>出处</dt><dd><a href="https://arxiv.org/abs/2611.10157">BACGuard: Fact-Grounded Runtime Mitigation of Broken Access Control</a></dd><dt>接着看</dt><dd><a href="../a/r1221-2.html">训练网站攻击检测器，正常样本要取自本站：误报 0.61%，换成一家电商的 100%</a><a href="../a/r1217-3.html">攻防两个 Agent 对练防火墙规则，2,421 条漏网攻击只剩 1 条拦不住</a><a href="../a/l06.html">CrowdStrike 防攻击 Agent 的十条建议：它汇总的这类入侵，83% 从网站应用打进来</a></dd></dl></main>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));</script>
+</body></html>
